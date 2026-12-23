@@ -1,11 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>QuickStore V4 - Create your online store in 3 minutes</title>
-  <meta name="description" content="Turn your Instagram shop into a real website in 3 minutes." />
-  <style>
+<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>QuickStore | 離線商品草稿</title>
+<style>
     *{
       box-sizing:border-box;
     }
@@ -662,315 +660,159 @@
         align-items:flex-start;
       }
     }
-  </style>
-</head>
-<body>
+  
+html{scroll-padding-top:90px}body{overflow-wrap:anywhere}
+.builder-grid{grid-template-columns:minmax(0,380px) minmax(0,1fr)}
+input,textarea{font-size:16px}button{min-height:46px}
+button:disabled{opacity:.48;cursor:not-allowed}
+.panel,.preview-frame{min-width:0}.field small{display:block;color:#64748b;font-size:13px}
+#status,#imageStatus{color:#374151;min-height:1.5em;white-space:pre-wrap}
+#catalogPreview:empty::after{content:"請先填寫兩個必填欄位，按「更新預覽」。";display:block;padding:28px;color:#6b7280}
+@media(max-width:1024px){.builder-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.header-wrap{padding:12px 20px}.hero{padding:30px 0 12px}.panel{padding:16px}}
 
-  <header>
-    <div class="header-wrap">
-      <div class="logo">QuickStore</div>
-      <div class="nav">
-        <a href="#builder">Builder</a>
-        <a href="#pricing">Pricing</a>
-      </div>
-    </div>
-  </header>
+.catalog{font:16px/1.65 Arial,"Noto Sans TC",sans-serif;color:#1f2937;background:#fff;overflow-wrap:anywhere;max-width:900px;margin:auto}
+.catalog *{box-sizing:border-box}
+.catalog .catalog-top{padding:16px 24px;border-bottom:1px solid #e5e7eb;font-weight:700;color:#312e81}
+.catalog .catalog-hero{padding:36px 24px;background:linear-gradient(135deg,#eef2ff,#f5f3ff,#fff)}
+.catalog h1{font-size:clamp(28px,5vw,42px);line-height:1.2;margin:0 0 8px;color:#111827}
+.catalog h2{font-size:22px;margin:0 0 12px}
+.catalog .notice{padding:10px 14px;background:#fef3c7;color:#78350f;border-radius:10px}
+.catalog section{padding:24px;border-top:1px solid #f1f5f9}
+.catalog .catalog-product{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.catalog .catalog-photo{width:100%;max-height:340px;object-fit:contain;display:block;background:#f1f5f9;border-radius:12px}
+.catalog .no-photo{padding:24px;background:#f1f5f9;border-radius:12px;color:#64748b;text-align:center}
+.catalog .catalog-price{font-size:20px;font-weight:700;color:#6d28d9;margin-bottom:8px}
+.catalog .preserve{white-space:pre-wrap}
+.catalog footer{padding:16px 24px;background:#f8fafc;font-size:14px;color:#64748b}
+@media(max-width:640px){.catalog .catalog-product{grid-template-columns:1fr}.catalog section,.catalog .catalog-hero{padding:20px}}
+</style></head><body><header><div class="header-wrap"><div class="logo">QuickStore</div><nav class="nav"><a href="#builder">商店草稿</a></nav></div></header>
+<main>
+<section class="hero"><div class="container">
+<h1>建立可帶走的商品介紹頁</h1><p>填寫品牌與商品資料，預覽後下載單一 HTML。資料留在此裝置，不會建立網址、上架或收款。此版本僅供草稿驗收。</p>
+<div class="hero-actions"><a class="btn btn-primary" href="#builder">開始製作</a></div>
+</div></section>
+<section class="builder" id="builder"><div class="container builder-grid">
+<div class="panel">
+<h2>商店資料</h2>
+<div class="field"><label for="storeName">品牌名稱（必填）</label><input id="storeName" maxlength="100" required placeholder="例如：示例陶藝"></div>
+<div class="field"><label for="tagline">品牌標語</label><input id="tagline" maxlength="180" placeholder="一句話介紹"></div>
+<div class="field"><label for="productName">商品名稱（必填）</label><input id="productName" maxlength="100" required placeholder="例如：手作陶杯"></div>
+<div class="field"><label for="price">參考售價（選填）</label><input id="price" maxlength="80" placeholder="例如：NT$350"></div>
+<div class="field"><label for="productDesc">商品描述</label><textarea id="productDesc" maxlength="1500" placeholder="材質、規格、用途"></textarea></div>
+<div class="field"><label for="aboutBrand">品牌介紹</label><textarea id="aboutBrand" maxlength="1500"></textarea></div>
+<div class="field"><label for="contactText">品牌公開聯絡方式（選填，僅文字）</label><input id="contactText" maxlength="250"><small>不建立連結或下單功能，勿輸入私人資料。</small></div>
+<div class="field"><label for="imageFile">商品圖片（選填，裝置內 PNG／JPEG／WebP）</label><input type="file" id="imageFile" accept="image/png,image/jpeg,image/webp"><small>最大 2 MB；僅讀取裝置檔案，不上傳。</small><p id="imageStatus" role="status"></p><button type="button" id="removeImage" class="secondary">移除圖片</button></div>
+<div class="button-row"><button type="button" id="previewBtn" class="primary">更新預覽</button><button type="button" id="demoBtn" class="secondary">載入合成示例</button></div>
+<div class="button-row"><button type="button" id="downloadBtn" class="primary">下載離線 HTML 草稿</button><button type="button" id="resetBtn" class="secondary">清空表單</button></div>
+<p id="status" role="status" aria-live="polite"></p>
+<p class="helper">下載內容會使用表單目前資料。檔案需另經確認才能對外發布；本頁不連接付款、訂貨或社群服務。</p>
+</div>
+<div class="preview-frame"><div class="preview-topbar"><span class="preview-url">本機商品草稿（未發布）</span></div><div id="catalogPreview"></div></div>
+</div></section></main><script>
 
-  <section class="hero">
-    <div class="container hero-wrap">
-      <div>
-        <div class="hero-badge">AI Website Builder for Small Sellers</div>
-        <h1>Create your online store in 3 minutes</h1>
-        <p>
-          Turn your Instagram shop, handmade brand, or small business into a professional website with product pages, contact links, and SEO-ready content.
-        </p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#builder">Generate My Store</a>
-          <a class="btn btn-secondary" href="https://jimmy141319.github.io/Quickstore" target="_blank">Current Live Demo</a>
-        </div>
-      </div>
+'use strict';
+const $=id=>document.getElementById(id);
+const limits={storeName:100,tagline:180,productName:100,price:80,productDesc:1500,aboutBrand:1500,contactText:250};
+const keys=Object.keys(limits);
+const safeImage=src=>typeof src==='string'&&/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(src)&&src.length<=2800000;
+const esc=value=>String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+function validate(raw){
+  const d={};
+  for(const key of keys){
+    d[key]=String(raw[key]??'').trim();
+    if(d[key].length>limits[key])throw new Error('欄位超過字數上限，請縮短後再試。');
+  }
+  if(!d.storeName||!d.productName)throw new Error('請填寫品牌名稱及商品名稱。');
+  d.image=raw.image||'';
+  if(d.image&&!safeImage(d.image))throw new Error('圖片格式不支援或超過上限。');
+  return d;
+}
+const paragraph=(value,fallback='')=>'<p class="preserve">'+esc(value||fallback)+'</p>';
+function renderCatalog(raw){
+  const d=validate(raw);
+  return '<article class="catalog"><div class="catalog-top">'+esc(d.storeName)+'</div>'+
+    '<div class="catalog-hero"><h1>'+esc(d.storeName)+'</h1>'+
+    (d.tagline?paragraph(d.tagline):'')+'<p class="notice">商品介紹草稿｜未發布，不接受訂單或付款</p></div>'+
+    '<section><h2>商品介紹</h2><div class="catalog-product">'+
+    (d.image?'<img class="catalog-photo" alt="'+esc(d.productName)+'" src="'+esc(d.image)+'">':'<div class="no-photo">尚未提供商品圖片</div>')+
+    '<div><h2>'+esc(d.productName)+'</h2>'+
+    (d.price?'<div class="catalog-price">參考售價：'+esc(d.price)+'</div>':'')+
+    paragraph(d.productDesc,'商品描述待補')+'</div></div></section>'+
+    (d.aboutBrand?'<section><h2>關於品牌</h2>'+paragraph(d.aboutBrand)+'</section>':'')+
+    (d.contactText?'<section><h2>品牌聯絡資訊（僅文字）</h2>'+paragraph(d.contactText)+'</section>':'')+
+    '<footer>QuickStore 離線商品草稿 · 未上線</footer></article>';
+}
+const catalogCSS="\n.catalog{font:16px/1.65 Arial,\"Noto Sans TC\",sans-serif;color:#1f2937;background:#fff;overflow-wrap:anywhere;max-width:900px;margin:auto}\n.catalog *{box-sizing:border-box}\n.catalog .catalog-top{padding:16px 24px;border-bottom:1px solid #e5e7eb;font-weight:700;color:#312e81}\n.catalog .catalog-hero{padding:36px 24px;background:linear-gradient(135deg,#eef2ff,#f5f3ff,#fff)}\n.catalog h1{font-size:clamp(28px,5vw,42px);line-height:1.2;margin:0 0 8px;color:#111827}\n.catalog h2{font-size:22px;margin:0 0 12px}\n.catalog .notice{padding:10px 14px;background:#fef3c7;color:#78350f;border-radius:10px}\n.catalog section{padding:24px;border-top:1px solid #f1f5f9}\n.catalog .catalog-product{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}\n.catalog .catalog-photo{width:100%;max-height:340px;object-fit:contain;display:block;background:#f1f5f9;border-radius:12px}\n.catalog .no-photo{padding:24px;background:#f1f5f9;border-radius:12px;color:#64748b;text-align:center}\n.catalog .catalog-price{font-size:20px;font-weight:700;color:#6d28d9;margin-bottom:8px}\n.catalog .preserve{white-space:pre-wrap}\n.catalog footer{padding:16px 24px;background:#f8fafc;font-size:14px;color:#64748b}\n@media(max-width:640px){.catalog .catalog-product{grid-template-columns:1fr}.catalog section,.catalog .catalog-hero{padding:20px}}\n";
+function buildHtml(raw){
+  const d=validate(raw);
+  return '<!doctype html><html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">'+
+  '<meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; img-src data:; base-uri \'none\'; form-action \'none\'">'+
+  '<title>'+esc(d.storeName)+'｜商品介紹草稿</title><style>body{margin:0;background:#f5f7fb;padding:12px}'+catalogCSS+'</style></head><body>'+
+  renderCatalog(d)+'</body></html>';
+}
+function fileName(raw){
+  const d=validate(raw);
+  // Keep local filenames useful for Chinese brands; paths/control chars are removed.
+  const title=d.storeName.replace(/[\\/:*?"<>|\u0000-\u001f\u007f]/g,'-').replace(/^\.+|[ .]+$/g,'').trim().slice(0,55)||'QuickStore';
+  return 'QuickStore-'+title+'-draft.html';
+}
+let image='', pending=false, imageGeneration=0;
+function model(){const values={};for(const key of keys)values[key]=$(key).value;return {...values,image};}
+function setBusy(on){pending=on;$('downloadBtn').disabled=on;$('previewBtn').disabled=on;}
+function status(text){$('status').textContent=text;}
+function clearPreview(){ $('catalogPreview').innerHTML=''; }
+function showPreview(){
+  if(pending){status('正在讀取圖片，請稍候。');return false;}
+  try{$('catalogPreview').innerHTML=renderCatalog(model());status('已更新本機草稿，尚未發布。');return true;}
+  catch(err){clearPreview();status(err.message);return false;}
+}
+function removeImage(){
+  ++imageGeneration;image='';$('imageFile').value='';$('imageStatus').textContent='未選擇圖片';setBusy(false);clearPreview();
+}
+function readImage(){
+  const file=$('imageFile').files?.[0],token=++imageGeneration;
+  image='';clearPreview();
+  if(!file){setBusy(false);$('imageStatus').textContent='未選擇圖片';return;}
+  if(!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>2000000||file.size===0){
+    setBusy(false);$('imageStatus').textContent='未使用圖片：僅支援 2 MB 以下 PNG、JPEG 或 WebP。';$('imageFile').value='';return;
+  }
+  setBusy(true);$('imageStatus').textContent='正在本機讀取圖片…';
+  const reader=new FileReader();
+  const finish=(src,msg)=>{if(token!==imageGeneration)return;image=src;setBusy(false);$('imageStatus').textContent=msg;};
+  reader.onload=()=>safeImage(reader.result)?finish(reader.result,'已讀取圖片，未上傳。'):finish('','未使用圖片：檔案格式無法讀取。');
+  reader.onerror=()=>finish('','圖片讀取失敗，可先下載無圖片草稿。');
+  reader.onabort=()=>finish('','圖片讀取已取消。');
+  try{reader.readAsDataURL(file);}catch{finish('','圖片讀取失敗，可先下載無圖片草稿。');}
+}
+function downloadDraft(){
+  if(!showPreview())return;
+  let url=null,a=null;
+  try{
+    const d=model();
+    if(typeof URL.createObjectURL!=='function'||!('download' in document.createElement('a')))throw new Error('此瀏覽器不支援下載。');
+    url=URL.createObjectURL(new Blob([buildHtml(d)],{type:'text/html;charset=utf-8'}));
+    a=document.createElement('a');a.href=url;a.download=fileName(d);a.hidden=true;document.body.append(a);a.click();
+    status('已要求瀏覽器下載離線草稿。請以下載結果為準；未發布。');
+  }catch{status('此瀏覽器未能啟動下載。草稿預覽仍保留，沒有發布或傳送資料。');}
+  finally{a?.remove();if(url)setTimeout(()=>URL.revokeObjectURL(url),30000);}
+}
+function resetForm(){
+  for(const key of keys)$(key).value='';
+  removeImage();status('已清空草稿。');
+}
+function fillDemo(){
+  resetForm();
+  const demo={storeName:'示例陶藝（合成資料）',tagline:'生活中的手作小物',productName:'示例陶杯',price:'NT$350（示意）',productDesc:'合成商品描述，非實際商品。',aboutBrand:'此品牌僅用於離線草稿測試。'};
+  for(const key of keys)$(key).value=demo[key]||'';
+  showPreview();
+}
+$('previewBtn').addEventListener('click',showPreview);
+$('downloadBtn').addEventListener('click',downloadDraft);
+$('demoBtn').addEventListener('click',fillDemo);
+$('resetBtn').addEventListener('click',resetForm);
+$('imageFile').addEventListener('change',readImage);
+$('removeImage').addEventListener('click',()=>{removeImage();status('已移除圖片，請更新草稿。');});
+for(const key of keys)$(key).addEventListener('input',()=>{clearPreview();status('資料已修改，請更新預覽，或直接下載目前資料。');});
 
-      <div class="hero-demo">
-        <div class="demo-top">
-          <div class="dot"></div>
-          <div class="dot"></div>
-          <div class="dot"></div>
-        </div>
-        <div class="demo-body">
-          <div class="demo-card">
-            <div class="demo-title">MuStar Handmade Cookies</div>
-            <div class="demo-sub">Fresh baked nut tart & cookies for gifting, events, and daily happiness.</div>
-            <div class="demo-chip">Online Store</div>
-            <div class="demo-chip">LINE Orders</div>
-            <div class="demo-chip">SEO Ready</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="builder" id="builder">
-    <div class="container">
-      <h2 class="section-title">QuickStore Builder V4</h2>
-      <p class="section-subtitle">
-        Fill in the store information below. QuickStore will generate a cleaner, more professional storefront preview you can show to real clients.
-      </p>
-
-      <div class="builder-grid">
-        <div class="panel">
-          <h2>Store Builder</h2>
-
-          <div class="field">
-            <label>Store Name</label>
-            <input id="storeName" placeholder="MuStar Handmade Cookies">
-          </div>
-
-          <div class="field">
-            <label>Tagline</label>
-            <input id="tagline" placeholder="Fresh baked cookies and nut tarts for gifting">
-          </div>
-
-          <div class="field">
-            <label>Main Product</label>
-            <input id="productName" placeholder="Nut Tart">
-          </div>
-
-          <div class="field">
-            <label>Price</label>
-            <input id="price" placeholder="$9 / box">
-          </div>
-
-          <div class="field">
-            <label>Product Description</label>
-            <textarea id="productDesc" placeholder="Crispy tart shell with rich mixed nuts and handmade flavor."></textarea>
-          </div>
-
-          <div class="field">
-            <label>About Brand</label>
-            <textarea id="aboutBrand" placeholder="We create handmade desserts and small batch treats for gifting and everyday joy."></textarea>
-          </div>
-
-          <div class="field">
-            <label>Instagram / Facebook</label>
-            <input id="socialLink" placeholder="https://instagram.com/yourstore">
-          </div>
-
-          <div class="field">
-            <label>LINE / WhatsApp</label>
-            <input id="contactLink" placeholder="https://line.me/ti/p/yourid">
-          </div>
-
-          <div class="field">
-            <label>Address</label>
-            <input id="address" placeholder="Taipei, Taiwan">
-          </div>
-
-          <div class="field">
-            <label>Product Image URL</label>
-            <input id="imageUrl" placeholder="https://images.unsplash.com/...">
-          </div>
-
-          <div class="button-row">
-            <button class="primary" onclick="generateStore()">Generate Store</button>
-            <button class="secondary" onclick="fillDemo()">Load Demo</button>
-          </div>
-
-          <div class="url-box">
-            <div class="url-label">Generated Store URL</div>
-            <div class="url-value" id="generatedUrl">quickstore.site/your-store</div>
-          </div>
-
-          <div class="helper">
-            Tip: this version is designed for finding real customers fast. Show the preview to small stores, handmade brands, and Instagram sellers.
-          </div>
-        </div>
-
-        <div class="preview-frame">
-          <div class="preview-topbar">
-            <div class="preview-url" id="previewUrl">quickstore.site/your-store</div>
-            <div class="preview-status">Live Store Preview</div>
-          </div>
-
-          <div class="store">
-            <div class="store-header">
-              <div class="store-brand" id="previewStoreBrand">Your Brand</div>
-              <div class="store-nav">
-                <span>Home</span>
-                <span>Products</span>
-                <span>About</span>
-                <span>Contact</span>
-              </div>
-            </div>
-
-            <div class="store-hero">
-              <h1 id="previewHeroTitle">Your business website</h1>
-              <p id="previewHeroText">Fill the form on the left to generate a more professional storefront preview.</p>
-              <div class="store-btns">
-                <a id="previewBuyBtn" class="store-btn dark-btn" href="#" target="_blank">Order Now</a>
-                <a id="previewSocialBtn" class="store-btn light-btn" href="#" target="_blank">Visit Social</a>
-              </div>
-            </div>
-
-            <div class="store-section">
-              <h3>Featured Product</h3>
-              <div class="product-grid">
-                <div class="product-card">
-                  <img id="previewImage" src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1200&q=80" alt="product">
-                  <div class="product-body">
-                    <div class="product-title" id="previewProductName">Product Name</div>
-                    <div class="product-price" id="previewPrice">$0</div>
-                    <div class="product-desc" id="previewProductDesc">Your product description will appear here.</div>
-                    <div class="product-actions">
-                      <a id="previewOrderBtn2" class="small-btn" href="#" target="_blank">Buy on LINE / WhatsApp</a>
-                      <a id="previewSocialBtn2" class="small-btn" href="#" target="_blank">Social Page</a>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="box">
-                  <strong>What QuickStore creates:</strong><br><br>
-                  • Brand header<br>
-                  • Featured product section<br>
-                  • Contact buttons<br>
-                  • About section<br>
-                  • SEO preview<br>
-                  • Mobile-friendly storefront
-                </div>
-              </div>
-            </div>
-
-            <div class="store-section">
-              <h3>About Brand</h3>
-              <div class="box" id="previewAbout">
-                Your brand story will appear here.
-              </div>
-            </div>
-
-            <div class="store-section">
-              <h3>SEO Preview</h3>
-              <div class="box">
-                <div class="seo-title" id="previewSEOTitle">Your Store Name | Product | Order Online</div>
-                <div class="seo-url" id="previewSEOUrl">quickstore.site/your-store</div>
-                <div id="previewSEOText">
-                  This area simulates what a search-friendly business description could look like.
-                </div>
-              </div>
-            </div>
-
-            <div class="store-section">
-              <h3>Contact</h3>
-              <div class="box">
-                <div><strong>Address:</strong> <span id="previewAddress">Your address</span></div>
-                <div class="contact-links">
-                  <a id="previewContactLink" href="#" target="_blank">LINE / WhatsApp</a>
-                  <a id="previewSocialLink" href="#" target="_blank">Instagram / Facebook</a>
-                </div>
-              </div>
-            </div>
-
-            <div class="footer">
-              Generated by QuickStore V4
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="pricing" id="pricing">
-    <div class="container">
-      <h2 class="section-title">How you can make money with this</h2>
-      <p class="section-subtitle">
-        The fastest model is not monthly SaaS first. Use QuickStore to build sites for real shops and charge setup fees.
-      </p>
-
-      <div class="pricing-grid">
-        <div class="price-card">
-          <h4>Starter</h4>
-          <div class="price-value">$2,000</div>
-          <p>Simple one-page storefront for handmade brands, small shops, and Instagram sellers.</p>
-        </div>
-
-        <div class="price-card">
-          <h4>Standard</h4>
-          <div class="price-value">$3,000</div>
-          <p>More polished brand page with better content, cleaner layout, and ordering links.</p>
-        </div>
-
-        <div class="price-card">
-          <h4>Premium</h4>
-          <div class="price-value">$5,000</div>
-          <p>Custom styling, stronger brand section, more product details, and richer store presentation.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <script>
-    function slugify(text) {
-      return text
-        .toLowerCase()
-        .trim()
-        .replace(/[^a-z0-9\\s-]/g, "")
-        .replace(/\\s+/g, "-")
-        .replace(/-+/g, "-");
-    }
-
-    function generateStore() {
-      const storeName = document.getElementById("storeName").value || "Your Brand";
-      const tagline = document.getElementById("tagline").value || "Your tagline goes here.";
-      const productName = document.getElementById("productName").value || "Product Name";
-      const price = document.getElementById("price").value || "$0";
-      const productDesc = document.getElementById("productDesc").value || "Your product description will appear here.";
-      const aboutBrand = document.getElementById("aboutBrand").value || "Your brand story will appear here.";
-      const socialLink = document.getElementById("socialLink").value || "#";
-      const contactLink = document.getElementById("contactLink").value || "#";
-      const address = document.getElementById("address").value || "Your address";
-      const imageUrl = document.getElementById("imageUrl").value || "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1200&q=80";
-
-      const slug = slugify(storeName) || "your-store";
-      const fakeUrl = "quickstore.site/" + slug;
-
-      document.getElementById("generatedUrl").innerText = fakeUrl;
-      document.getElementById("previewUrl").innerText = fakeUrl;
-
-      document.getElementById("previewStoreBrand").innerText = storeName;
-      document.getElementById("previewHeroTitle").innerText = storeName;
-      document.getElementById("previewHeroText").innerText = tagline;
-      document.getElementById("previewProductName").innerText = productName;
-      document.getElementById("previewPrice").innerText = price;
-      document.getElementById("previewProductDesc").innerText = productDesc;
-      document.getElementById("previewAbout").innerText = aboutBrand;
-      document.getElementById("previewAddress").innerText = address;
-      document.getElementById("previewImage").src = imageUrl;
-
-      document.getElementById("previewSEOTitle").innerText = storeName + " | " + productName + " | Order Online";
-      document.getElementById("previewSEOUrl").innerText = fakeUrl;
-      document.getElementById("previewSEOText").innerText =
-        storeName + " offers " + productName + ". " + productDesc + " Located at " + address + ". Contact us through LINE, WhatsApp, or social media for fast orders.";
-
-      document.getElementById("previewBuyBtn").href = contactLink;
-      document.getElementById("previewSocialBtn").href = socialLink;
-      document.getElementById("previewOrderBtn2").href = contactLink;
-      document.getElementById("previewSocialBtn2").href = socialLink;
-      document.getElementById("previewContactLink").href = contactLink;
-      document.getElementById("previewSocialLink").href = socialLink;
-    }
-
-    function fillDemo() {
-      document.getElementById("storeName").value = "MuStar Handmade Cookies";
-      document.getElementById("tagline").value = "Fresh baked cookies and nut tarts for gifting and daily happiness";
-      document.getElementById("productName").value = "Nut Tart";
-      document.getElementById("price").value = "$9 / box";
-      document.getElementById("productDesc").value = "Crispy tart shell with rich mixed nuts and handmade flavor.";
-      document.getElementById("aboutBrand").value = "MuStar creates handmade desserts in small batches, bringing warmth, gifting joy, and beautiful treats to every customer.";
-      document.getElementById("socialLink").value = "https://instagram.com";
-      document.getElementById("contactLink").value = "https://line.me";
-      document.getElementById("address").value = "Taipei, Taiwan";
-      document.getElementById("imageUrl").value = "https://images.unsplash.com/photo-1519869325930-281384150729?auto=format&fit=crop&w=1200&q=80";
-      generateStore();
-    }
-  </script>
-
-</body>
-</html>
+</script></body></html>
